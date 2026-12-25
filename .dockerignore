@@ -1,0 +1,15 @@
+.git/
+.gitignore
+.idea/
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+log/
+.env
+.env.example
+tests/
+README.md
+Dockerfile
+docker-compose.yml
+.dockerignore

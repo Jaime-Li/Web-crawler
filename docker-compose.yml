@@ -1,0 +1,15 @@
+services:
+  douban:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: douban-scraper
+    restart: unless-stopped
+    environment:
+      # entrypoint.sh 是 shell，需通过 environment 注入 ENV 才能读到；
+      # 其它配置（DB_*、WEIXIN_*）由挂载的 .env + load_dotenv 在 Python 内读取
+      ENV: ${ENV:-DEV}
+    volumes:
+      # 挂载整个项目根，改代码/改 .env 后重启容器即生效，无需重新 build
+      # （虚拟环境在 /opt/venv，不会被宿主机的 .venv 覆盖）
+      - .:/app

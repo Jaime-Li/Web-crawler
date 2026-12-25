@@ -1,0 +1,25 @@
+[project]
+name = "douban-scraper"
+version = "0.1.0"
+description = "豆瓣爬虫：通用爬虫框架 + 豆瓣业务"
+requires-python = ">=3.13"
+dependencies = [
+    "requests>=2.32,<3",
+    "curl-cffi>=0.15,<1",
+    "python-dotenv>=1.0,<2",
+    "sqlalchemy>=2.0,<3",
+    "pymysql>=1.1,<2",
+    "alembic>=1.13,<2",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8,<9",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+
+[tool.uv]
+# 作为虚拟项目：只管理依赖并创建 .venv，不打包安装项目本身
+package = false
